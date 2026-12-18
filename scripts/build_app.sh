@@ -22,14 +22,14 @@ mkdir -p "${APP_BUNDLE}/Contents/MacOS" "${APP_BUNDLE}/Contents/Resources"
 
 if [[ "${UNIVERSAL}" == "1" ]]; then
     echo "==> Building universal (arm64 + x86_64) ${APP_NAME} v${APP_VERSION} (${CONFIG})..."
-    swift build -c "${CONFIG}" --arch arm64 --arch x86_64 "${EXTRA_ARGS[@]}" --product Maccinate
-    swift build -c "${CONFIG}" --arch arm64 --arch x86_64 "${EXTRA_ARGS[@]}" --product maccinate-cli
-    BIN_DIR="$(swift build -c "${CONFIG}" --arch arm64 --arch x86_64 "${EXTRA_ARGS[@]}" --show-bin-path)"
+    swift build -c "${CONFIG}" --arch arm64 --arch x86_64 ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"} --product Maccinate
+    swift build -c "${CONFIG}" --arch arm64 --arch x86_64 ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"} --product maccinate-cli
+    BIN_DIR="$(swift build -c "${CONFIG}" --arch arm64 --arch x86_64 ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"} --show-bin-path)"
 else
     echo "==> Building ${APP_NAME} v${APP_VERSION} (${CONFIG})..."
-    swift build -c "${CONFIG}" "${EXTRA_ARGS[@]}" --product Maccinate
-    swift build -c "${CONFIG}" "${EXTRA_ARGS[@]}" --product maccinate-cli
-    BIN_DIR="$(swift build -c "${CONFIG}" "${EXTRA_ARGS[@]}" --show-bin-path)"
+    swift build -c "${CONFIG}" ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"} --product Maccinate
+    swift build -c "${CONFIG}" ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"} --product maccinate-cli
+    BIN_DIR="$(swift build -c "${CONFIG}" ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"} --show-bin-path)"
 fi
 
 echo "==> Assembling ${APP_BUNDLE}..."
