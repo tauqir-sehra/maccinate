@@ -2,7 +2,8 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-APP_NAME="Maccinate"
+APP_NAME="maccinate"
+APP_VERSION="${APP_VERSION:-0.1.0}"
 BUNDLE_ID="${BUNDLE_ID:-com.maccinate.app}"
 SIGN_IDENTITY="${SIGN_IDENTITY:--}"
 CONFIG="${CONFIG:-release}"
@@ -16,16 +17,16 @@ if [[ -n "${SWIFT_BUILD_EXTRA_ARGS:-}" ]]; then
     read -r -a EXTRA_ARGS <<< "${SWIFT_BUILD_EXTRA_ARGS}"
 fi
 
-rm -rf "${APP_BUNDLE}"
+rm -rf "${APP_BUNDLE}" "${OUT_DIR}/Maccinate.app"
 mkdir -p "${APP_BUNDLE}/Contents/MacOS" "${APP_BUNDLE}/Contents/Resources"
 
 if [[ "${UNIVERSAL}" == "1" ]]; then
-    echo "==> Building universal (arm64 + x86_64) ${APP_NAME} (${CONFIG})..."
+    echo "==> Building universal (arm64 + x86_64) ${APP_NAME} v${APP_VERSION} (${CONFIG})..."
     swift build -c "${CONFIG}" --arch arm64 --arch x86_64 "${EXTRA_ARGS[@]}" --product Maccinate
     swift build -c "${CONFIG}" --arch arm64 --arch x86_64 "${EXTRA_ARGS[@]}" --product maccinate-cli
     BIN_DIR="$(swift build -c "${CONFIG}" --arch arm64 --arch x86_64 "${EXTRA_ARGS[@]}" --show-bin-path)"
 else
-    echo "==> Building ${APP_NAME} (${CONFIG})..."
+    echo "==> Building ${APP_NAME} v${APP_VERSION} (${CONFIG})..."
     swift build -c "${CONFIG}" "${EXTRA_ARGS[@]}" --product Maccinate
     swift build -c "${CONFIG}" "${EXTRA_ARGS[@]}" --product maccinate-cli
     BIN_DIR="$(swift build -c "${CONFIG}" "${EXTRA_ARGS[@]}" --show-bin-path)"
@@ -61,9 +62,9 @@ cat > "${APP_BUNDLE}/Contents/Info.plist" <<EOF
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-    <string>0.2.0</string>
+    <string>${APP_VERSION}</string>
     <key>CFBundleVersion</key>
-    <string>2</string>
+    <string>${APP_VERSION}</string>
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>
     <key>NSHighResolutionCapable</key>
@@ -75,7 +76,11 @@ cat > "${APP_BUNDLE}/Contents/Info.plist" <<EOF
 EOF
 
 echo "==> Code-signing ${APP_BUNDLE} with identity '${SIGN_IDENTITY}'..."
-codesign --force --deep --sign "${SIGN_IDENTITY}" "${APP_BUNDLE}"
+if [[ "${SIGN_IDENTITY}" == "-" ]]; then
+    codesign --force --deep --sign - "${APP_BUNDLE}"
+else
+    codesign --force --deep --options runtime --timestamp --sign "${SIGN_IDENTITY}" "${APP_BUNDLE}"
+fi
 codesign --verify --deep --strict "${APP_BUNDLE}"
 
 echo ""

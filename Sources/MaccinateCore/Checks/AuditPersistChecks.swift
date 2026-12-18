@@ -18,7 +18,7 @@ public enum AuditPersistChecks {
     ///
     /// Context: Apple deprecated OpenBSM (`auditd` / `audit_control`) in macOS 11 and disabled it by default
     /// starting in macOS 14 Sonoma. Many legacy hardening apps still flag missing `audit_control` files or run
-    /// unsafe `chmod`/`chown` scripts on them; Maccinate reports accurate modern EndpointSecurity posture instead.
+    /// unsafe `chmod`/`chown` scripts on them; maccinate reports accurate modern EndpointSecurity posture instead.
     public static func checkEndpointSecurityVsAuditControl(
         runner: CommandExecuting,
         environment: MacOSEnvironment = .current()

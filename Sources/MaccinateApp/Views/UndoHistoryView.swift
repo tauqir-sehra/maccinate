@@ -10,7 +10,7 @@ struct UndoHistoryView: View {
                 EmptyStateView(
                     title: "No Changes Recorded Yet",
                     systemImage: "arrow.uturn.backward.circle",
-                    description: "Whenever you apply an automatic fix in Maccinate, the previous state is backed up here so you can revert it anytime."
+                    description: "Whenever you apply an automatic fix in maccinate, the previous state is backed up here so you can revert it anytime."
                 )
             } else {
                 List(state.undoRecords) { record in

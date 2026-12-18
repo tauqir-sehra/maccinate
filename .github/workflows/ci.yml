@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-and-build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Swift & macOS versions
+        run: |
+          sw_vers
+          swift --version
+
+      - name: Run unit tests
+        run: swift test
+
+      - name: Build & sign maccinate.app
+        run: |
+          chmod +x scripts/build_app.sh scripts/create_dmg.sh
+          ./scripts/build_app.sh
+          ./scripts/create_dmg.sh
+
+      - name: Smoke test companion CLI
+        run: ./build/maccinate.app/Contents/MacOS/maccinate-cli --scan --profile balanced

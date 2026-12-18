@@ -1,0 +1,128 @@
+name: Release DMG
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 0.1.0)'
+        required: true
+        default: '0.1.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Determine release version & tag
+        id: meta
+        run: |
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            VERSION="${TAG#v}"
+          else
+            VERSION="${{ github.event.inputs.version }}"
+            TAG="v${VERSION}"
+          fi
+          echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
+          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
+
+      - name: Run unit tests
+        run: swift test
+
+      - name: Configure Apple Developer signing (if secrets are provided)
+        id: signing
+        env:
+          CERT_B64: ${{ secrets.APPLE_CERT_P12_BASE64 }}
+          CERT_PASS: ${{ secrets.APPLE_CERT_PASSWORD }}
+          SIGN_ID: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+        run: |
+          if [[ -n "${CERT_B64}" && -n "${SIGN_ID}" ]]; then
+            KEYCHAIN_PATH="${RUNNER_TEMP}/maccinate-signing.keychain-db"
+            KEYCHAIN_PASS="$(uuidgen)"
+            echo "${CERT_B64}" | base64 --decode > "${RUNNER_TEMP}/cert.p12"
+            security create-keychain -p "${KEYCHAIN_PASS}" "${KEYCHAIN_PATH}"
+            security set-keychain-settings -lut 21600 "${KEYCHAIN_PATH}"
+            security unlock-keychain -p "${KEYCHAIN_PASS}" "${KEYCHAIN_PATH}"
+            security import "${RUNNER_TEMP}/cert.p12" -P "${CERT_PASS}" -A -t cert -f pkcs12 -k "${KEYCHAIN_PATH}"
+            security set-key-partition-list -S apple-tool:,apple: -k "${KEYCHAIN_PASS}" "${KEYCHAIN_PATH}"
+            security list-keychain -d user -s "${KEYCHAIN_PATH}"
+            echo "enabled=true" >> "${GITHUB_OUTPUT}"
+            echo "identity=${SIGN_ID}" >> "${GITHUB_OUTPUT}"
+          else
+            echo "enabled=false" >> "${GITHUB_OUTPUT}"
+            echo "identity=-" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Build Universal Binary maccinate.app & DMG
+        env:
+          APP_VERSION: ${{ steps.meta.outputs.version }}
+          SIGN_IDENTITY: ${{ steps.signing.outputs.identity }}
+          UNIVERSAL: "1"
+        run: |
+          chmod +x scripts/build_app.sh scripts/create_dmg.sh
+          ./scripts/build_app.sh
+          ./scripts/create_dmg.sh
+
+      - name: Notarize & staple DMG (when Apple Developer credentials are configured)
+        id: notarize
+        if: steps.signing.outputs.enabled == 'true'
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APP_VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          if [[ -n "${APPLE_ID}" && -n "${APPLE_TEAM_ID}" && -n "${APPLE_APP_SPECIFIC_PASSWORD}" ]]; then
+            DMG="build/maccinate-${APP_VERSION}.dmg"
+            xcrun notarytool submit "${DMG}" \
+              --apple-id "${APPLE_ID}" \
+              --team-id "${APPLE_TEAM_ID}" \
+              --password "${APPLE_APP_SPECIFIC_PASSWORD}" \
+              --wait
+            xcrun stapler staple "${DMG}"
+            (cd build && shasum -a 256 "maccinate-${APP_VERSION}.dmg" > SHA256SUMS.txt)
+            echo "notarized=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "notarized=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          NOTARIZED: ${{ steps.notarize.outputs.notarized }}
+        run: |
+          NOTES_FILE="${RUNNER_TEMP}/release_notes.md"
+          cat > "${NOTES_FILE}" <<EOF
+          ## maccinate ${VERSION}
+
+          Native macOS privacy & security auditing and hardening app (Universal Binary: Apple Silicon + Intel, macOS 14+).
+
+          ### Installation
+          1. Download **\`maccinate-${VERSION}.dmg\`** below.
+          2. Open the \`.dmg\` and drag **\`maccinate.app\`** into **Applications**.
+          3. Launch **maccinate** from Applications.
+          EOF
+
+          if [[ "${NOTARIZED}" != "true" ]]; then
+            cat >> "${NOTES_FILE}" <<'EOF'
+
+          > **First-launch note (ad-hoc signed build):** macOS Gatekeeper may display a warning the first time you open an unsigned/ad-hoc downloaded app. Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
+          EOF
+          fi
+
+          gh release create "${TAG}" \
+            "build/maccinate-${VERSION}.dmg" \
+            "build/SHA256SUMS.txt" \
+            --title "maccinate ${TAG}" \
+            --notes-file "${NOTES_FILE}" \
+            --verify-tag

@@ -107,7 +107,7 @@ private struct FDABanner: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Optional: Enable Full Disk Access for deeper checks")
                         .font(.subheadline.weight(.semibold))
-                    Text("Lets Maccinate also list which apps have Camera, Microphone, Screen Recording, Location, and Safari privacy permissions.")
+                    Text("Lets maccinate also list which apps have Camera, Microphone, Screen Recording, Location, and Safari privacy permissions.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -155,7 +155,7 @@ struct FDALearnMoreSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Label("About Full Disk Access in Maccinate", systemImage: "hand.raised.circle.fill")
+                Label("About Full Disk Access in maccinate", systemImage: "hand.raised.circle.fill")
                     .font(.title3.weight(.bold))
                 Spacer()
             }
@@ -165,15 +165,15 @@ struct FDALearnMoreSheet: View {
                     VStack(alignment: .leading, spacing: 5) {
                         Text("Why Full Disk Access is useful")
                             .font(.headline)
-                        Text("Maccinate already checks most of your Mac's security and privacy settings without any special permissions. However, macOS locks two sensitive privacy areas behind Full Disk Access: your Mac's app-permissions database (which apps can use your Camera, Microphone, Screen Recording, Accessibility, Contacts, Photos, and personal folders) and Safari's privacy settings.")
+                        Text("maccinate already checks most of your Mac's security and privacy settings without any special permissions. However, macOS locks two sensitive privacy areas behind Full Disk Access: your Mac's app-permissions database (which apps can use your Camera, Microphone, Screen Recording, Accessibility, Contacts, Photos, and personal folders) and Safari's privacy settings.")
                             .font(.callout)
                             .foregroundStyle(.secondary)
                     }
 
                     VStack(alignment: .leading, spacing: 5) {
-                        Text("What Maccinate does (and never does)")
+                        Text("What maccinate does (and never does)")
                             .font(.headline)
-                        Text("• Maccinate runs 100% locally on your Mac with zero network connections or analytics.\n• It only reads macOS's permission lists and Safari preference flags.\n• It never reads, indexes, or modifies your personal documents, emails, or photos.\n• You can turn Full Disk Access back off for Maccinate anytime right after finishing your review.")
+                        Text("• maccinate runs 100% locally on your Mac with zero network connections or analytics.\n• It only reads macOS's permission lists and Safari preference flags.\n• It never reads, indexes, or modifies your personal documents, emails, or photos.\n• You can turn Full Disk Access back off for maccinate anytime right after finishing your review.")
                             .font(.callout)
                             .foregroundStyle(.secondary)
                     }
@@ -188,7 +188,7 @@ struct FDALearnMoreSheet: View {
                             Text("1. Open System Settings → Privacy & Security.")
                             Text("2. Review Camera, Microphone, Screen & System Audio Recording, Accessibility, Full Disk Access, Location Services, and Files & Folders — toggle Off any app you don't recognize or need.")
                             Text("3. Open Safari → Settings (Cmd+,): in General uncheck 'Open \"safe\" files after downloading'; in Search uncheck search suggestions and Preload Top Hit.")
-                            Text("4. Back in Maccinate, click 'Mark as Done' on those checks to record that you've reviewed them.")
+                            Text("4. Back in maccinate, click 'Mark as Done' on those checks to record that you've reviewed them.")
                         }
                         .font(.callout)
                         .padding(.leading, 4)

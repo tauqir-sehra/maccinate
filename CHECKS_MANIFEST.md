@@ -1,7 +1,7 @@
-# Maccinate Checks Manifest
+# maccinate Checks Manifest
 
-> **Single-source catalog of every automated check and manual recommendation in Maccinate.**
-> Intended for contributors and LLMs maintaining Maccinate as Apple introduces new macOS privacy/security features.
+> **Single-source catalog of every automated check and manual recommendation in maccinate.**
+> Intended for contributors and LLMs maintaining maccinate as Apple introduces new macOS privacy/security features.
 > A unit test (`manifestCoversEveryRegisteredCheckID` in `Tests/MaccinateCoreTests/MaccinateCoreTests.swift`) verifies that every registered check ID in `CheckRegistry.runAllChecks()` appears in this document.
 
 ---

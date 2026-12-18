@@ -151,14 +151,14 @@ public enum TCCChecks {
                 currentValue: "Needs Full Disk Access to list apps automatically (or review manually in Settings)",
                 recommendedValue: "Only strictly trusted backup or security apps should hold Full Disk Access",
                 threatExplanation: "Any app with Full Disk Access can silently read your Mail, Messages, Safari history, and other apps' private files—bypassing macOS per-folder privacy prompts.",
-                usabilityTradeoff: "Allowing Full Disk Access for Maccinate lets it list every other app with this permission automatically. Prefer not to grant it? You can still review the list manually in System Settings.",
+                usabilityTradeoff: "Allowing Full Disk Access for maccinate lets it list every other app with this permission automatically. Prefer not to grant it? You can still review the list manually in System Settings.",
                 details: [
                     "macOS protects its app-permissions database so only apps you approve in Full Disk Access can inspect it."
                 ],
                 manualSteps: [
                     "Click 'Open Full Disk Access' below.",
                     "Review every app toggled On and turn Off any app you no longer use or trust.",
-                    "Optionally toggle Maccinate On so it can list these apps automatically, then click Check Again (or click 'Mark as Done' if you reviewed them manually)."
+                    "Optionally toggle maccinate On so it can list these apps automatically, then click Check Again (or click 'Mark as Done' if you reviewed them manually)."
                 ],
                 settingsURL: SystemSettingsURL.fullDiskAccess,
                 settingsButtonLabel: "Open Full Disk Access"
@@ -240,7 +240,7 @@ public enum TCCChecks {
                 usabilityTradeoff: "Only keep these enabled for apps you actively trust (e.g., video conferencing for screen sharing or window managers).",
                 manualSteps: [
                     "Click 'Open Screen Recording' below and review Screen & System Audio Recording, Accessibility, and Input Monitoring under Privacy & Security.",
-                    "Toggle Off any app you no longer use, then click 'Mark as Done' (or enable Full Disk Access for Maccinate to inspect automatically)."
+                    "Toggle Off any app you no longer use, then click 'Mark as Done' (or enable Full Disk Access for maccinate to inspect automatically)."
                 ],
                 settingsURL: SystemSettingsURL.screenRecording,
                 settingsButtonLabel: "Open Screen Recording"

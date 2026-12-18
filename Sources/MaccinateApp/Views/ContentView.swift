@@ -55,7 +55,7 @@ struct ContentView: View {
                 EmptyStateView(
                     title: "Reversible Fixes",
                     systemImage: "arrow.uturn.backward.circle",
-                    description: "Every automatic change Maccinate makes is recorded before modifying your Mac so you can revert any individual fix at any time."
+                    description: "Every automatic change maccinate makes is recorded before modifying your Mac so you can revert any individual fix at any time."
                 )
             } else if let finding = state.selectedFinding {
                 CheckDetailView(finding: finding)

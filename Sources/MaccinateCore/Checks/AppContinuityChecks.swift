@@ -43,7 +43,7 @@ public enum AppContinuityChecks {
                     "In General: uncheck 'Open \"safe\" files after downloading'.",
                     "In Search: uncheck 'Include search engine suggestions', 'Include Safari Suggestions', and 'Preload Top Hit in the background'.",
                     "In Privacy: ensure 'Prevent cross-site tracking' and 'Hide IP address from trackers' are enabled.",
-                    "Click 'Mark as Done' once finished (or enable Full Disk Access for Maccinate to inspect automatically)."
+                    "Click 'Mark as Done' once finished (or enable Full Disk Access for maccinate to inspect automatically)."
                 ]
             )
         }

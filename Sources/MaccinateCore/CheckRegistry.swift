@@ -203,7 +203,7 @@ public final class CheckRegistry: Sendable {
     public static func exportMarkdown(_ report: ScanReport) -> String {
         let fmt = ISO8601DateFormatter()
         var lines: [String] = []
-        lines.append("# Maccinate Privacy & Security Audit Report")
+        lines.append("# maccinate Privacy & Security Audit Report")
         lines.append("")
         lines.append("- **Generated:** \(fmt.string(from: report.generatedAt))")
         lines.append("- **System:** \(report.macOSVersion) (\(report.architecture))")

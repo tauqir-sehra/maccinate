@@ -45,7 +45,7 @@ public enum PlatformChecks {
                 "On Apple Silicon: press and hold the Power button until 'Loading startup options' appears, then click Options → Continue. (On Intel: hold Cmd+R at startup.)",
                 "Open Utilities → Terminal from the Recovery menu bar.",
                 "Run: csrutil enable",
-                "Restart your Mac normally, then click Check Again in Maccinate."
+                "Restart your Mac normally, then click Check Again in maccinate."
             ]
         )
     }
@@ -231,7 +231,7 @@ public enum PlatformChecks {
                 "Click 'Open Privacy & Security' below.",
                 "Scroll to the bottom and click Lockdown Mode.",
                 "Review the feature restrictions and click Turn On Lockdown Mode.",
-                "Your Mac will restart to apply Lockdown Mode. Reopen Maccinate to confirm."
+                "Your Mac will restart to apply Lockdown Mode. Reopen maccinate to confirm."
             ],
             settingsURL: SystemSettingsURL.privacySecurity,
             settingsButtonLabel: "Open Privacy & Security"

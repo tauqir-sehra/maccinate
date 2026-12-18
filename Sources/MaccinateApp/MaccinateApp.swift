@@ -18,7 +18,7 @@ struct MaccinateApp: App {
     @StateObject private var state = AppState()
 
     var body: some Scene {
-        WindowGroup("Maccinate") {
+        WindowGroup("maccinate") {
             ContentView()
                 .environmentObject(state)
                 .frame(minWidth: 1020, minHeight: 680)

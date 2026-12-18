@@ -1,6 +1,12 @@
-# Maccinate
+# maccinate
 
-**Maccinate** is a free, open-source native macOS app that helps everyday Mac users understand and fix privacy and security exposures on their Mac — with plain-English explanations, safe 1-click fixes, full Undo support, and zero telemetry or third-party dependencies.
+**maccinate** is a free, open-source native macOS app that helps everyday Mac users understand and fix privacy and security exposures on their Mac — with plain-English explanations, safe 1-click fixes, full Undo support, and zero telemetry or third-party dependencies.
+
+## Download & Install
+1. Download the latest **`maccinate-<version>.dmg`** from the [Releases page](https://github.com/tauqir-sehra/maccinate/releases).
+2. Double-click the `.dmg` file and drag **`maccinate.app`** into your **Applications** folder.
+3. Open **maccinate** from Applications.
+   - *First-time open note (if using an ad-hoc signed release):* If macOS displays a warning that the developer cannot be verified, open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
 
 ## Highlights
 - **Clear Risk & Privacy Ranking:** Every check is ranked by severity (`Critical` → `Low` → `Advisory`) and tagged **Privacy** or **Security**, with three selectable profiles (*Balanced Hardening*, *Everyday Privacy*, *High-Risk / Paranoid*).
@@ -12,15 +18,15 @@
 - **100% Local & Private:** Zero network calls, zero analytics, zero external dependencies.
 
 ## Supported macOS Versions
-Maccinate supports **macOS 14 Sonoma, macOS 15 Sequoia, macOS 26 Tahoe, and macOS 27+** (4 major macOS releases) on both Apple Silicon and Intel Macs, automatically adapting OS-specific checks (such as Apple Intelligence on macOS 15.1+ Apple Silicon and Local Network permissions on macOS 15+).
+maccinate supports **macOS 14 Sonoma, macOS 15 Sequoia, macOS 26 Tahoe, and macOS 27+** (4 major macOS releases) on both Apple Silicon and Intel Macs, automatically adapting OS-specific checks (such as Apple Intelligence on macOS 15.1+ Apple Silicon and Local Network permissions on macOS 15+).
 
 ## Complete List of Checks
 See **[CHECKS_MANIFEST.md](CHECKS_MANIFEST.md)** for the full catalog of all 46 local checks and 10 cloud/account recommendations, including exact preference keys, commands, macOS version support, and a guide for adding new checks.
 
 ## Optional: Full Disk Access
-Maccinate checks most of your Mac's security and privacy settings right out of the box with **no extra permissions**.
+maccinate checks most of your Mac's security and privacy settings right out of the box with **no extra permissions**.
 
-If you want Maccinate to also list which apps have **Camera, Microphone, Screen Recording, Accessibility, Contacts, Photos, Full Disk Access, and personal folder** permissions—plus inspect **Safari's privacy settings**—you can optionally enable Full Disk Access for `Maccinate.app` in *System Settings → Privacy & Security → Full Disk Access*. You can also skip Full Disk Access entirely and follow the built-in **Learn more** manual guide in System Settings, then click **Mark as Done** in Maccinate.
+If you want maccinate to also list which apps have **Camera, Microphone, Screen Recording, Accessibility, Contacts, Photos, Full Disk Access, and personal folder** permissions—plus inspect **Safari's privacy settings**—you can optionally enable Full Disk Access for `maccinate.app` in *System Settings → Privacy & Security → Full Disk Access*. You can also skip Full Disk Access entirely and follow the built-in **Learn more** manual guide in System Settings, then click **Mark as Done** in maccinate.
 
 ## Building from Source
 
@@ -30,27 +36,32 @@ Requires macOS 14+ and Apple Command Line Tools (`xcode-select --install`).
 # Run unit tests
 swift test
 
-# Build & sign build/Maccinate.app (native architecture)
+# Build & sign build/maccinate.app (native architecture)
 ./scripts/build_app.sh
 
-# Or build a Universal Binary (Apple Silicon + Intel) for distribution
+# Build a Universal Binary (Apple Silicon + Intel) and package a .dmg
 UNIVERSAL=1 ./scripts/build_app.sh
+./scripts/create_dmg.sh
 
-# Launch Maccinate
-open build/Maccinate.app
+# Launch maccinate
+open build/maccinate.app
 ```
 
-### Optional Persistent Local Code Signing
-Ad-hoc signing (`SIGN_IDENTITY=-`, the default) works right away. If you frequently rebuild from source and want macOS to remember your optional Full Disk Access grant across rebuilds, sign with a local Keychain certificate or Developer ID:
+### Automated Releases & Optional Apple Notarization
+Pushing a version tag (e.g., `git tag v0.1.0 && git push origin v0.1.0`) triggers `.github/workflows/release.yml` to build a Universal Binary `.dmg` and publish a GitHub Release automatically.
 
-```bash
-SIGN_IDENTITY="Your Certificate Name" ./scripts/build_app.sh
-```
+To enable full Apple Developer ID signing and notarization in GitHub Actions (removing first-open Gatekeeper prompts), add these repository secrets:
+- `APPLE_CERT_P12_BASE64` — Base64-encoded `.p12` containing your `Developer ID Application` certificate
+- `APPLE_CERT_PASSWORD` — Password for the `.p12` file
+- `APPLE_SIGNING_IDENTITY` — Exact signing identity string (e.g., `Developer ID Application: Your Name (TEAMID)`)
+- `APPLE_ID` — Apple ID email for `notarytool`
+- `APPLE_TEAM_ID` — 10-character Apple Developer Team ID
+- `APPLE_APP_SPECIFIC_PASSWORD` — App-specific password for notarization
 
 ### Companion CLI
-Maccinate also bundles a read-only CLI (`maccinate-cli`) sharing the same `MaccinateCore` engine:
+maccinate also bundles a read-only CLI (`maccinate-cli`) sharing the same `MaccinateCore` engine:
 ```bash
-./build/Maccinate.app/Contents/MacOS/maccinate-cli --scan
-./build/Maccinate.app/Contents/MacOS/maccinate-cli --scan --profile high-risk --markdown
-./build/Maccinate.app/Contents/MacOS/maccinate-cli --scan --json
+./build/maccinate.app/Contents/MacOS/maccinate-cli --scan
+./build/maccinate.app/Contents/MacOS/maccinate-cli --scan --profile high-risk --markdown
+./build/maccinate.app/Contents/MacOS/maccinate-cli --scan --json
 ```

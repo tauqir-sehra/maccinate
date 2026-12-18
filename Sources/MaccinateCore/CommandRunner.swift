@@ -252,7 +252,7 @@ public final class UndoStore: Sendable {
         } else {
             let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
                 ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support")
-            self.fileURL = appSupport.appendingPathComponent("Maccinate/backups.json")
+            self.fileURL = appSupport.appendingPathComponent("maccinate/backups.json")
         }
     }
 
@@ -302,7 +302,7 @@ public final class ChecklistStore: Sendable {
         } else {
             let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
                 ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support")
-            self.fileURL = appSupport.appendingPathComponent("Maccinate/checklist.json")
+            self.fileURL = appSupport.appendingPathComponent("maccinate/checklist.json")
         }
     }
 
@@ -333,7 +333,7 @@ public final class CheckUserStateStore: Sendable {
         } else {
             let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
                 ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support")
-            self.fileURL = appSupport.appendingPathComponent("Maccinate/check_states.json")
+            self.fileURL = appSupport.appendingPathComponent("maccinate/check_states.json")
         }
     }
 

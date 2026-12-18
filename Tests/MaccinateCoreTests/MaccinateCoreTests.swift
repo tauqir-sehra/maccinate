@@ -311,7 +311,7 @@ struct MaccinateCoreTests {
         #expect(json.contains("platform.lockdown_mode"))
 
         let md = CheckRegistry.exportMarkdown(report)
-        #expect(md.contains("# Maccinate Privacy & Security Audit Report"))
+        #expect(md.contains("# maccinate Privacy & Security Audit Report"))
         #expect(md.contains("Help Apple Improve Search"))
     }
 

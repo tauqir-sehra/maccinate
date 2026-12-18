@@ -7,7 +7,7 @@ enum CLIError: Error {
 
 func printUsage() {
     print("""
-    maccinate-cli — macOS Privacy & Security Scanner (shares MaccinateCore with Maccinate.app)
+    maccinate-cli — macOS Privacy & Security Scanner (shares MaccinateCore with maccinate.app)
 
     Usage:
       maccinate-cli [--scan] [--profile balanced|privacy|high-risk] [--json | --markdown]
@@ -68,7 +68,7 @@ case "json":
 case "markdown":
     print(CheckRegistry.exportMarkdown(report))
 default:
-    print("Maccinate Audit — \(report.macOSVersion) (\(report.architecture))")
+    print("maccinate Audit — \(report.macOSVersion) (\(report.architecture))")
     print("Profile: \(report.profile.rawValue) | Score: \(report.score)/100 | Full Disk Access: \(report.hasFullDiskAccess ? "Granted" : "Not Granted")")
     print(String(repeating: "-", count: 78))
     for item in report.findings {
